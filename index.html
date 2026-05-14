@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>始業テンプレート | ビジネス スタートアップ</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+      color: #1a1a2e;
+      line-height: 1.7;
+      background: #fff;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== CSS Variables ===== */
+    :root {
+      --primary: #0f4c81;
+      --accent: #e8630a;
+      --light-bg: #f7f9fc;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(15,76,129,0.10);
+      --transition: 0.28s ease;
+    }
+
+    /* ===== Utilities ===== */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 14px 34px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.18); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent  { background: var(--accent);  color: #fff; }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary); color: #fff; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+    }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin: 0 auto; }
+
+    /* ===== Navigation ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--transition);
+    }
+    nav.scrolled { box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta { margin-left: 24px; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ===== Mobile Menu ===== */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: #fff;
+      padding: 24px;
+      border-bottom: 1px solid var(--border);
+      z-index: 99;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      background: linear-gradient(135deg, #eef4fb 0%, #fff 55%, #fff5ee 100%);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 480px; height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,99,10,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15,76,129,0.08);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+    }
+    .hero-badge::before {
+      content: '●';
+      color: var(--accent);
+      font-size: 0.6rem;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.3; }
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+      position: relative;
+    }
+    .hero h1 em::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      opacity: 0.35;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-visual {
+      position: relative;
+    }
+    .hero-card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px;
+    }
+    .hero-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 120px;
+      margin-bottom: 20px;
+    }
+    .bar {
+      flex: 1;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(to top, var(--primary), #4fa3d1);
+      animation: grow 1s ease forwards;
+      transform-origin: bottom;
+    }
+    .bar:nth-child(1) { height: 45%; animation-delay: 0.1s; }
+    .bar:nth-child(2) { height: 60%; animation-delay: 0.2s; }
+    .bar:nth-child(3) { height: 80%; animation-delay: 0.3s; }
+    .bar:nth-child(4) { height: 55%; animation-delay: 0.4s; }
+    .bar:nth-child(5) { height: 95%; animation-delay: 0.5s; background: linear-gradient(to top, var(--accent), #f59e42); }
+    @keyframes grow {
+      from { transform: scaleY(0); }
+      to   { transform: scaleY(1); }
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat-box {
+      background: var(--light-bg);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); }
+
+    /* ===== Features ===== */
+    .features { padding: 100px 0; background: var(--light-bg); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 56px;
+    }
+    .feature-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 36px 30px;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(15,76,129,0.14);
+    }
+    .feature-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .feature-card p { font-size: 0.93rem; color: var(--muted); }
+
+    /* ===== Steps ===== */
+    .steps { padding: 100px 0; }
+    .steps-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-top: 56px;
+    }
+    .step-list { display: flex; flex-direction: column; gap: 32px; }
+    .step-item { display: flex; gap: 20px; }
+    .step-num {
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-body h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .step-body p  { font-size: 0.92rem; color: var(--muted); }
+    .steps-visual {
+      background: linear-gradient(135deg, var(--primary), #1a6fac);
+      border-radius: var(--radius);
+      padding: 48px;
+      color: #fff;
+    }
+    .steps-visual h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 24px; }
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+    .checklist li::before {
+      content: '✓';
+      flex-shrink: 0;
+      width: 26px; height: 26px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* ===== Testimonials ===== */
+    .testimonials { padding: 100px 0; background: var(--light-bg); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .testi-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .stars { color: #f59e42; font-size: 0.9rem; margin-bottom: 16px; }
+    .testi-text { font-size: 0.95rem; color: var(--text); line-height: 1.8; margin-bottom: 24px; }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+    }
+    .testi-name { font-weight: 700; font-size: 0.92rem; }
+    .testi-role { font-size: 0.78rem; color: var(--muted); }
+
+    /* ===== Pricing ===== */
+    .pricing { padding: 100px 0; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+      align-items: start;
+    }
+    .price-card {
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      border: 2px solid var(--border);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .price-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .price-card.popular {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .popular-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+    .price-name { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .price-amount {
+      font-size: 2.6rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .price-period { font-size: 0.82rem; opacity: 0.65; margin-bottom: 28px; }
+    .price-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .price-features li { font-size: 0.92rem; display: flex; align-items: center; gap: 10px; }
+    .price-features li::before {
+      content: '✓';
+      flex-shrink: 0;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(15,76,129,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .price-card.popular .price-features li::before {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--primary) 0%, #1a6fac 100%);
+      text-align: center;
+      color: #fff;
+    }
+    .cta-section .section-label { color: rgba(255,255,255,0.7); }
+    .cta-section .section-title { color: #fff; max-width: 640px; margin: 0 auto 20px; }
+    .cta-section p { color: rgba(255,255,255,0.8); max-width: 520px; margin: 0 auto 40px; }
+    .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-white { background: #fff; color: var(--primary); }
+    .btn-ghost  { background: rgba(255,255,255,0.12); color: #fff; border: 2px solid rgba(255,255,255,0.4); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+
+    /* ===== Contact ===== */
+    .contact { padding: 100px 0; background: var(--light-bg); }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-info p { color: var(--muted); margin-bottom: 36px; }
+    .contact-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.95rem;
+    }
+    .detail-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-form {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fafafa;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15,76,129,0.1);
+      background: #fff;
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-success {
+      display: none;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 16px;
+    }
+    .form-success.visible { display: block; }
+
+    /* ===== Footer ===== */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.75);
+      padding: 64px 0 32px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 32px;
+    }
+    .footer-brand .nav-logo { color: #fff; margin-bottom: 14px; }
+    .footer-brand p { font-size: 0.88rem; max-width: 260px; }
+    .footer-col h4 {
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 0.04em;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { font-size: 0.88rem; transition: color var(--transition); }
+    .footer-col ul a:hover { color: #fff; }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .hero-inner        { grid-template-columns: 1fr; }
+      .hero-visual       { display: none; }
+      .features-grid     { grid-template-columns: repeat(2, 1fr); }
+      .steps-inner       { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .pricing-grid      { grid-template-columns: 1fr; }
+      .contact-inner     { grid-template-columns: 1fr; }
+      .footer-top        { grid-template-columns: 1fr 1fr; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 580px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .form-row      { grid-template-columns: 1fr; }
+      .footer-top    { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; }
+      .hero-actions  { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">始業<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#features">特徴</a></li>
+      <li><a href="#steps">始め方</a></li>
+      <li><a href="#testimonials">お客様の声</a></li>
+      <li><a href="#pricing">料金</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary btn-sm nav-cta" style="padding:10px 24px;font-size:0.88rem;">無料で始める</a>
+    <div class="hamburger" id="hamburger" aria-label="メニュー" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features"      onclick="closeMenu()">特徴</a>
+  <a href="#steps"         onclick="closeMenu()">始め方</a>
+  <a href="#testimonials"  onclick="closeMenu()">お客様の声</a>
+  <a href="#pricing"       onclick="closeMenu()">料金</a>
+  <a href="#contact"       onclick="closeMenu()">お問い合わせ</a>
+  <a href="#contact" class="btn btn-primary" style="text-align:center;" onclick="closeMenu()">無料で始める</a>
+</div>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="home">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">新しいビジネスの第一歩を</div>
+      <h1>あなたの事業を、<br><em>今日から</em>加速させる</h1>
+      <p class="hero-desc">
+        始業テンプレートは、スタートアップから中小企業まで、
+        ビジネスの立ち上げと成長を力強くサポートする
+        オールインワン Web プラットフォームです。
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-accent">無料で始める &rarr;</a>
+        <a href="#features" class="btn btn-outline">詳しく見る</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-chart">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num">2.4×</div>
+            <div class="stat-lbl">成長率</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">98%</div>
+            <div class="stat-lbl">満足度</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">3日</div>
+            <div class="stat-lbl">立ち上げ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Features ===== -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Features</span>
+      <h2 class="section-title">ビジネスに必要なすべてが揃う</h2>
+      <p class="section-sub">煩雑な初期設定は不要。必要な機能をすぐに使い始められます。</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#eef4fb;">🚀</div>
+        <h3>即日公開</h3>
+        <p>テンプレートを選んで情報を入力するだけ。技術的な知識がなくてもプロ品質のサイトが完成します。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#fff5ee;">📊</div>
+        <h3>データ分析</h3>
+        <p>訪問者の行動をリアルタイムで把握。データに基づいた意思決定でビジネスを最適化します。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#f0fdf4;">🔒</div>
+        <h3>セキュリティ</h3>
+        <p>SSL 証明書、定期バックアップ、不正アクセス検知など、エンタープライズ級の保護を標準装備。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#fdf4ff;">📱</div>
+        <h3>完全レスポンシブ</h3>
+        <p>スマートフォン、タブレット、PC 問わず最適な表示を実現。あらゆるデバイスで快適に閲覧できます。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#fffbeb;">🤝</div>
+        <h3>チーム連携</h3>
+        <p>複数メンバーでのコンテンツ管理、権限設定、コメント機能で円滑なチームワークを実現します。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#fff0f0;">🌐</div>
+        <h3>SEO 対応</h3>
+        <p>検索エンジンに最適化された構造と、メタデータ・サイトマップの自動生成で上位表示をサポート。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Steps ===== -->
+<section class="steps" id="steps">
+  <div class="container">
+    <span class="section-label">How it works</span>
+    <h2 class="section-title">3ステップで事業を始める</h2>
+    <p class="section-sub">複雑な手続きは一切なし。シンプルなプロセスでスムーズにスタート。</p>
+    <div class="steps-inner">
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>テンプレートを選ぶ</h3>
+            <p>業種・目的に合わせた豊富なテンプレートから最適なデザインを選択します。カスタマイズも自由自在です。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>情報を入力・設定する</h3>
+            <p>会社情報、サービス内容、連絡先を入力。プラン設定や決済情報の登録も直感的な UI で簡単に完了。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>公開して集客を始める</h3>
+            <p>ワンクリックで公開。SNS 連携、広告運用サポート、SEO ツールで集客を加速させましょう。</p>
+          </div>
+        </div>
+      </div>
+      <div class="steps-visual">
+        <h3>始業プランに含まれるもの</h3>
+        <ul class="checklist">
+          <li>プロフェッショナルなデザインテンプレート</li>
+          <li>独自ドメイン接続サポート</li>
+          <li>SSL 証明書（無料）</li>
+          <li>問い合わせフォーム</li>
+          <li>Google Analytics 連携</li>
+          <li>SEO メタデータ設定</li>
+          <li>レスポンシブデザイン</li>
+          <li>24 時間サポートチャット</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Testimonials ===== -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Testimonials</span>
+      <h2 class="section-title">お客様の声</h2>
+      <p class="section-sub">始業テンプレートで事業を立ち上げた方々からのリアルな評価です。</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">「開業から1週間でサイトを公開できました。以前は外注に50万円かかっていましたが、このサービスなら自分で管理できて、コストも大幅に削減できています。」</p>
+        <div class="testi-author">
+          <div class="avatar" style="background:#0f4c81;">田</div>
+          <div>
+            <div class="testi-name">田中 恵子</div>
+            <div class="testi-role">飲食店オーナー・東京都</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">「IT に詳しくない私でも直感的に操作できて助かっています。デザインもスタイリッシュで、お客様から『プロっぽい』とよく言われます。サポートも丁寧で安心です。」</p>
+        <div class="testi-author">
+          <div class="avatar" style="background:#e8630a;">佐</div>
+          <div>
+            <div class="testi-name">佐藤 健太</div>
+            <div class="testi-role">フリーランスコンサルタント</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">「新規事業の立ち上げに使いました。テンプレートの質が高く、ブランドイメージをそのまま反映できました。問い合わせ数が公開後2ヶ月で3倍になりました。」</p>
+        <div class="testi-author">
+          <div class="avatar" style="background:#059669;">山</div>
+          <div>
+            <div class="testi-name">山本 直樹</div>
+            <div class="testi-role">スタートアップ代表・大阪府</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pricing ===== -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Pricing</span>
+      <h2 class="section-title">シンプルな料金プラン</h2>
+      <p class="section-sub">隠れた費用なし。事業の規模に合わせてプランをお選びください。</p>
+    </div>
+    <div class="pricing-grid">
+      <!-- Starter -->
+      <div class="price-card">
+        <div class="price-name">スターター</div>
+        <div class="price-amount">¥2,980</div>
+        <div class="price-period">/ 月（税込）</div>
+        <ul class="price-features">
+          <li>ページ数 5 ページまで</li>
+          <li>テンプレート 20 種</li>
+          <li>問い合わせフォーム</li>
+          <li>SSL 証明書</li>
+          <li>メールサポート</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" style="width:100%;text-align:center;">始める</a>
+      </div>
+      <!-- Business (Popular) -->
+      <div class="price-card popular">
+        <div class="popular-badge">人気 No.1</div>
+        <div class="price-name">ビジネス</div>
+        <div class="price-amount">¥7,980</div>
+        <div class="price-period">/ 月（税込）</div>
+        <ul class="price-features">
+          <li>ページ数 無制限</li>
+          <li>テンプレート 100 種以上</li>
+          <li>EC 機能・決済連携</li>
+          <li>Analytics 連携</li>
+          <li>チームメンバー 5 名</li>
+          <li>優先サポート</li>
+        </ul>
+        <a href="#contact" class="btn btn-white" style="width:100%;text-align:center;">始める</a>
+      </div>
+      <!-- Enterprise -->
+      <div class="price-card">
+        <div class="price-name">エンタープライズ</div>
+        <div class="price-amount">要相談</div>
+        <div class="price-period">カスタムプライシング</div>
+        <ul class="price-features">
+          <li>ビジネスプランの全機能</li>
+          <li>専任担当者サポート</li>
+          <li>カスタム開発対応</li>
+          <li>SLA 保証</li>
+          <li>オンプレミス対応</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" style="width:100%;text-align:center;">お問い合わせ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="container">
+    <span class="section-label">今すぐ始めよう</span>
+    <h2 class="section-title">あなたのビジネスを、次のステージへ</h2>
+    <p>まずは無料トライアルで体験してください。クレジットカード不要、14日間無料でお試しいただけます。</p>
+    <div class="cta-actions">
+      <a href="#contact" class="btn btn-white">14日間 無料で試す</a>
+      <a href="#steps"   class="btn btn-ghost">詳しく見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <span class="section-label">Contact</span>
+        <h2 class="section-title">お気軽にご相談ください</h2>
+        <p>ご質問・ご要望はお気軽にどうぞ。営業時間内（平日 9:00〜18:00）に担当者よりご連絡いたします。</p>
+        <div class="contact-detail">
+          <div class="detail-item">
+            <div class="detail-icon">📧</div>
+            <div>info@example.co.jp</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">📞</div>
+            <div>03-0000-0000（平日 9:00〜18:00）</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">📍</div>
+            <div>〒100-0001 東京都千代田区〇〇 1-2-3</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">お名前 <span style="color:var(--accent)">*</span></label>
+              <input type="text" id="name" placeholder="山田 太郎" required />
+            </div>
+            <div class="form-group">
+              <label for="company">会社名</label>
+              <input type="text" id="company" placeholder="株式会社〇〇" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">メールアドレス <span style="color:var(--accent)">*</span></label>
+            <input type="email" id="email" placeholder="yamada@example.co.jp" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">お問い合わせ種別</label>
+            <select id="subject">
+              <option value="">選択してください</option>
+              <option>料金・プランについて</option>
+              <option>機能・仕様について</option>
+              <option>無料トライアルについて</option>
+              <option>その他</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">お問い合わせ内容 <span style="color:var(--accent)">*</span></label>
+            <textarea id="message" placeholder="ご要望・ご質問をご記入ください。" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">送信する &rarr;</button>
+          <div class="form-success" id="formSuccess">
+            ✓ お問い合わせを受け付けました。担当者より折り返しご連絡いたします。
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">始業<span>.</span></div>
+        <p>ビジネスの始まりをシンプルに、力強く。スタートアップから中小企業まで支えるプラットフォームです。</p>
+      </div>
+      <div class="footer-col">
+        <h4>サービス</h4>
+        <ul>
+          <li><a href="#features">特徴</a></li>
+          <li><a href="#pricing">料金プラン</a></li>
+          <li><a href="#steps">始め方</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>会社情報</h4>
+        <ul>
+          <li><a href="#">会社概要</a></li>
+          <li><a href="#">代表挨拶</a></li>
+          <li><a href="#">採用情報</a></li>
+          <li><a href="#">プレスリリース</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>サポート</h4>
+        <ul>
+          <li><a href="#">ヘルプセンター</a></li>
+          <li><a href="#">利用規約</a></li>
+          <li><a href="#">プライバシーポリシー</a></li>
+          <li><a href="#">特定商取引法</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 始業テンプレート. All rights reserved.</p>
+      <p style="font-size:0.78rem;">Designed for Japanese business owners.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== JavaScript ===== -->
+<script>
+  // Navbar shadow on scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  hamburger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') mobileMenu.classList.toggle('open');
+  });
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+  }
+
+  // Contact form submit
+  function submitForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = '送信中…';
+    btn.disabled = true;
+    setTimeout(() => {
+      document.getElementById('formSuccess').classList.add('visible');
+      e.target.reset();
+      btn.textContent = '送信する →';
+      btn.disabled = false;
+    }, 1000);
+  }
+
+  // Intersection Observer — fade-in on scroll
+  const IO = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.style.opacity = '1';
+        en.target.style.transform = 'translateY(0)';
+        IO.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(
+    '.feature-card, .step-item, .testi-card, .price-card'
+  ).forEach((el, i) => {
+    el.style.cssText += 'opacity:0;transform:translateY(28px);transition:opacity 0.55s ease ' + (i * 0.08) + 's,transform 0.55s ease ' + (i * 0.08) + 's';
+    IO.observe(el);
+  });
+</script>
+</body>
+</html>
